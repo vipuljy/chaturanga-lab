@@ -1,0 +1,4 @@
+hyp,games,white_win_%,black_win_%,draw_%,decisive_%,decisive_95CI,white_score_%,avg_plies,elephant_move_share_%,elephant_captures_per_game,captures_per_game,elephant_capture_share_%
+alfil,200,26.0,27.0,47.0,53.0,46-60,49.5,217.525,8.835766003907597,2.015,25.495,7.903510492253383
+silver,200,28.499999999999996,30.5,41.0,59.0,52-66,49.0,213.825,12.330176546241084,3.885,25.23,15.39833531510107
+dabbaba,200,31.5,21.0,47.5,52.5,46-59,55.25,216.93,11.842529848338174,2.675,25.215,10.608764624231608
