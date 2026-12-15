@@ -1,6 +1,6 @@
 # Chaturanga Lab
 
-**How did the elephant move in chaturanga, the ancient Indian ancestor of chess?** Historians record three different moves. This project tests all three with the same engine in 1,320 self-play games, and lets you play each version in your browser.
+**How did the elephant move in chaturanga, the ancient Indian ancestor of chess?** Historians record three different moves. This project tests all three with the same engine in 1,320 self-play games (2,070 including a robustness run at four times the search budget), and lets you play each version in your browser.
 
 ▶ **Play it:** `docs/index.html` (hosted with GitHub Pages: see "Run it yourself" below)
 
@@ -41,6 +41,7 @@
 - **Games:**
   - 200 normal games per rule.
   - 240 per rule with one piece removed: White's c1 elephant, Black's c8 elephant, White's d2 pawn or Black's d7 pawn, 60 games each.
+- Robustness run: the comparison was repeated at 80,000 positions per move with new seeds, 150 normal and 100 elephant-odds games per rule (750 games, `results/selfplay_80k.csv`). Every finding above holds (outcomes p = 0.20; elephant captures p = 4.8e-26).
 - **Elephant value:** the drop in the weaker side's expected result (win = 1, draw = 0, loss = −1), averaged over both colours. This is divided by the same drop for a missing pawn, averaged over the three rules. The pawn values are rough, because removing a pawn changes results only slightly.
 
 ## Limits
