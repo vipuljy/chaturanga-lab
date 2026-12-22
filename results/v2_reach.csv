@@ -1,0 +1,5 @@
+game,squares_per_elephant,squares_any,marked_reached,enemy_elephants_can_meet
+alfil,8,32,0,False
+silver,64,64,16,True
+dabbaba_cf,16,64,16,False
+dabbaba_corner,16,64,16,False

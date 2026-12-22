@@ -3,7 +3,12 @@
  * 1 = silver (1 diagonal or 1 straight forward), 2 = dabbaba (2-square orthogonal leap).
  * Everything else is held constant. Board index = rank*8 + file, rank 0 = White's back rank.
  * Usage: ./chat perft <ele> <depth>
- *        ./chat play <ele> <games> <seed> <depth> <node_limit> <random_plies>
+ *        ./chat play <ele> <games> <seed> <depth> <node_limit> <random_plies> [remove|-] [options]
+ * Options (v2; leaving them out reproduces the v1 games exactly):
+ *   black=<ele>    Black uses a different elephant from White (head-to-head games)
+ *   evw=<cp> evb=<cp>  elephant value used in the evaluation, per colour (v1: alfil 130, silver 250, dabbaba 140)
+ *   corner=1       elephants on a/h, chariots on c/f (al-Adli's description of the Indian array)
+ *   adli=1         al-Adli's Indian endings: baring wins at once; a stalemated player wins
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,7 +30,8 @@ typedef struct { int from, to, score; } Move;
 typedef struct { int from, to, piece, cap, hm; uint64_t key; } Undo;
 typedef struct { uint64_t key; int score, best; short depth; char flag; } TTE;
 
-static int board[64], side, kpos[2], halfmove, ele;
+static int board[64], side, kpos[2], halfmove, ele, ele_b = -1, corner, adli, evw = -1, evb = -1;
+static const int V1VAL[3] = {130, 250, 140};
 static int kn_t[64][8], kn_n[64], kg_t[64][8], kg_n[64], fz_t[64][8], fz_n[64];
 static int alf_t[64][8], alf_n[64], dab_t[64][8], dab_n[64], svw_t[64][8], svw_n[64], svb_t[64][8], svb_n[64];
 static int pw_t[64][8], pw_n[64], pb_t[64][8], pb_n[64];
@@ -92,11 +98,17 @@ static void init_tables(void) {
 }
 
 static void set_ele(void) {
-    if (ele == 0) { ew_t = eb_t = rw_t = rb_t = alf_t; ew_n = eb_n = rw_n = rb_n = alf_n; }
-    else if (ele == 1) {
-        ew_t = svw_t; ew_n = svw_n; eb_t = svb_t; eb_n = svb_n;
-        rw_t = svb_t; rw_n = svb_n; rb_t = svw_t; rb_n = svw_n;      /* reverse of White silver = Black pattern */
-    } else { ew_t = eb_t = rw_t = rb_t = dab_t; ew_n = eb_n = rw_n = rb_n = dab_n; }
+    if (ele_b < 0) ele_b = ele;
+    if (evw < 0) evw = V1VAL[ele];
+    if (evb < 0) evb = V1VAL[ele_b];
+    /* e?_t: moves of that colour's elephant; r?_t: squares from which it attacks a target.
+       The leapers are symmetric; the reverse of a White silver step is a Black silver step. */
+    if (ele == 0) { ew_t = rw_t = alf_t; ew_n = rw_n = alf_n; }
+    else if (ele == 1) { ew_t = svw_t; ew_n = svw_n; rw_t = svb_t; rw_n = svb_n; }
+    else { ew_t = rw_t = dab_t; ew_n = rw_n = dab_n; }
+    if (ele_b == 0) { eb_t = rb_t = alf_t; eb_n = rb_n = alf_n; }
+    else if (ele_b == 1) { eb_t = svb_t; eb_n = svb_n; rb_t = svw_t; rb_n = svw_n; }
+    else { eb_t = rb_t = dab_t; eb_n = rb_n = dab_n; }
 }
 
 static void setup(void) {
@@ -105,6 +117,10 @@ static void setup(void) {
     memset(board, 0, sizeof board);
     for (int f = 0; f < 8; f++) {
         board[f] = bw[f]; board[8 + f] = P; board[48 + f] = -P; board[56 + f] = -bb[f];
+    }
+    if (corner) for (int r = 0; r < 64; r += 56) {          /* swap elephants and chariots */
+        int t = board[r]; board[r] = board[r + 2]; board[r + 2] = t;
+        t = board[r + 7]; board[r + 7] = board[r + 5]; board[r + 5] = t;
     }
     for (int i = 0; i < n_remove; i++) board[remove_sq[i]] = 0;
     side = 1; kpos[0] = 4; kpos[1] = 59; halfmove = 0; sp = 0;
@@ -199,14 +215,13 @@ static int legal_moves(Move *out) {
 
 static int evaluate(void) {
     static const int val[7] = {0, 100, 180, 0, 300, 480, 0};
-    int ev = ele == 0 ? 130 : ele == 1 ? 250 : 140;
     int score = 0, wn = 0, bn = 0, wk = kpos[0], bk = kpos[1];
     for (int s = 0; s < 64; s++) {
         int p = board[s];
         if (!p) continue;
         int t = abs(p);
         if (t == K) continue;
-        int v = t == E ? ev : val[t];
+        int v = t == E ? (p > 0 ? evw : evb) : val[t];
         int adv = p > 0 ? s / 8 : 7 - s / 8;
         if (t == P) v += (adv - 1) * 10 + (adv >= 5 ? 20 : 0);
         else if (t == N || t == F || t == E) { int a = adv - 1; if (a < 0) a = 0; if (a > 4) a = 4; v += center3[s] + a * 5; }
@@ -300,7 +315,7 @@ static int negamax(int depth, int alpha, int beta, int ply) {
             break;
         }
     }
-    if (!legal) return attacked(kpos[me == 1 ? 0 : 1], -me) ? -MATE + ply : drawscore();   /* stalemate = draw */
+    if (!legal) return attacked(kpos[me == 1 ? 0 : 1], -me) ? -MATE + ply : adli ? MATE - ply : drawscore();   /* stalemate = draw (v1) or a win for the stalemated side */
     int st = best;
     if (st > MATE - 1000) st += ply; else if (st < -MATE + 1000) st -= ply;
     e->key = key; e->depth = depth; e->score = st; e->best = bestm;
@@ -335,21 +350,21 @@ static long perft(int d) {
 static void play_game(int depth, long nl, int random_plies, int maxplies) {
     memset(tt, 0, sizeof(TTE) * TTSIZE);
     setup();
-    int plies = 0, ele_moves = 0, ele_caps = 0, caps = 0, result = 0, ele_lost_w = 0, ele_lost_b = 0;
+    int emw = 0, ecw = 0, plies = 0, ele_moves = 0, ele_caps = 0, caps = 0, result = 0, ele_lost_w = 0, ele_lost_b = 0;
     const char *reason = "";
     for (;;) {
         Move lm[160];
         int n = legal_moves(lm), from, to;
         if (!n) {
             if (attacked(kpos[side == 1 ? 0 : 1], -side)) { result = -side; reason = "checkmate"; }
-            else { result = 0; reason = "stalemate"; }
+            else { result = adli ? side : 0; reason = "stalemate"; }
             break;
         }
         if (plies < random_plies) { int i = (int)(rnd() % n); from = lm[i].from; to = lm[i].to; }
         else search_root(depth, nl, &from, &to);
         int mover = side, piece = abs(board[from]), cap = board[to];
         if (cap) { caps++; if (cap == E) ele_lost_w++; if (cap == -E) ele_lost_b++; }
-        if (piece == E) { ele_moves++; if (cap) ele_caps++; }
+        if (piece == E) { ele_moves++; if (cap) ele_caps++; if (mover == 1) { emw++; if (cap) ecw++; } }
         make(from, to);
         plies++;
         int opp = side, oppn = 0, myn = 0;
@@ -360,7 +375,7 @@ static void play_game(int depth, long nl, int random_plies, int maxplies) {
         }
         if (oppn == 0 && myn == 0) { result = 0; reason = "kings_only"; break; }
         if (oppn == 0) {
-            if (myn == 1) {
+            if (myn == 1 && !adli) {
                 Move l2[160];
                 int n2 = legal_moves(l2), capok = 0;
                 for (int j = 0; j < n2; j++) if (board[l2[j].to]) { capok = 1; break; }
@@ -375,9 +390,9 @@ static void play_game(int depth, long nl, int random_plies, int maxplies) {
         if (plies >= maxplies) { result = 0; reason = "move_cap"; break; }
     }
     static const int mv_[7] = {0, 100, 180, 0, 300, 480, 0};
-    int evv = ele == 0 ? 130 : ele == 1 ? 250 : 140, mat = 0;
-    for (int s = 0; s < 64; s++) { int v = board[s], t = abs(v); if (!v || t == K) continue; mat += (v > 0 ? 1 : -1) * (t == E ? evv : mv_[t]); }
-    printf("%d %s %d %d %d %d %d %d %d\n", result, reason, plies, ele_moves, ele_caps, caps, ele_lost_w, ele_lost_b, mat);
+    int mat = 0;
+    for (int s = 0; s < 64; s++) { int v = board[s], t = abs(v); if (!v || t == K) continue; mat += (v > 0 ? 1 : -1) * (t == E ? (v > 0 ? evw : evb) : mv_[t]); }
+    printf("%d %s %d %d %d %d %d %d %d %d %d\n", result, reason, plies, ele_moves, ele_caps, caps, ele_lost_w, ele_lost_b, mat, emw, ecw);
     fflush(stdout);
 }
 
@@ -390,7 +405,14 @@ int main(int argc, char **argv) {
         return 0;
     }
     if (argc >= 8 && !strcmp(argv[1], "play")) {
-        ele = atoi(argv[2]); set_ele();
+        ele = atoi(argv[2]);
+        for (int i = 9; i < argc; i++) {
+            if (sscanf(argv[i], "black=%d", &ele_b) == 1 || sscanf(argv[i], "evw=%d", &evw) == 1 ||
+                sscanf(argv[i], "evb=%d", &evb) == 1 || sscanf(argv[i], "corner=%d", &corner) == 1 ||
+                sscanf(argv[i], "adli=%d", &adli) == 1) continue;
+            fprintf(stderr, "unknown option %s\n", argv[i]); return 1;
+        }
+        set_ele();
         if (argc >= 9 && strcmp(argv[8], "-")) { char *p = argv[8]; while (*p && n_remove < 8) { remove_sq[n_remove++] = (int)strtol(p, &p, 10); if (*p == ',') p++; } }
         int games = atoi(argv[3]), depth = atoi(argv[5]), rp = atoi(argv[7]);
         unsigned long long seed = strtoull(argv[4], 0, 10);

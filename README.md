@@ -1,74 +1,75 @@
 # Chaturanga Lab
 
-**How did the elephant move in chaturanga, the ancient Indian ancestor of chess?** Historians record three different moves. This project tests all three with the same engine in 1,320 self-play games (2,070 including a robustness run at four times the search budget), and lets you play each version in your browser.
+**How strong was the first chess elephant?** Chaturanga, the Indian ancestor of chess, had an elephant (*gaja*) whose move early sources describe in different ways. This project plays the three best-known versions against each other: 7,400 new engine games, plus 2,070 from version 1. You can also play every version in your browser.
 
-▶ **Play it:** `docs/index.html` (hosted with GitHub Pages: see "Run it yourself" below)
+▶ **Play it:** `docs/index.html`
 
-## Findings
+![Strength of the three elephants](docs/figure1.png)
 
-| | Alfil | Silver | Dabbaba |
-|---|---|---|---|
-| How the elephant moves | jumps exactly 2 squares diagonally | 1 step diagonally or 1 straight forward | jumps exactly 2 squares in a straight line |
-| Elephant's worth (pawns) | **1.4** | **3.7** | **1.8** |
-| Drop in expected result with one elephant removed (95% bootstrap CI) | 0.18 (0.05–0.31) | 0.47 (0.35–0.57) | 0.22 (0.09–0.35) |
-| Games with a winner (95% CI) | 53% (46–60) | 59% (52–66) | 52.5% (46–59) |
-| White's score | 49.5% | 49.0% | 55.3% |
-| Share of all moves made by the elephant | 8.8% | 12.3% | 11.8% |
-| Captures made by the elephant, per game | 2.0 | 3.9 | 2.7 |
-| Marked ashtapada squares any elephant can reach | **0 of 16** | 16 of 16 | 16 of 16 |
+## What we found
 
-1. **All three rules give a playable, balanced game.** Win/draw/loss rates do not differ by rule (chi-square test, p = 0.22), and neither does game length (Kruskal–Wallis test, p = 0.79). The games alone cannot rule a version out.
-2. **The rule decides how much the elephant matters.**
-   - As a silver it is an active piece worth about 3.7 pawns.
-   - As an alfil it is the weakest piece on the board, worth about 1.4 pawns.
-   - Elephant activity differs strongly between rules: share of moves p = 2.2e-14, captures per game p = 2.5e-24 (Kruskal–Wallis).
-3. **Only the alfil fits the board.** Wikipedia states that the X marks on the ashtapada board sit on squares that no starting elephant can reach. Assuming the marks are on the corner squares of each 4×4 quarter, this holds for the alfil (0 of 16 marked squares reachable) and fails for the other two (16 of 16).
+1. **The silver is clearly the strongest elephant.** With all elephants valued equally by the engine, an army with silvers scored 77% against alfils (95% interval 73–81) and 66% against dabbabas (61–71). It still won when we told the engine the silver was the *less* valuable piece (73% and 68%).
+2. **The alfil and the dabbaba are too close to rank.** The dabbaba scored 56.5% (51–62) at equal values, but only 52% (47–57) when the values were reversed. (In these head-to-head games every elephant starts on the c and f files.)
+3. **Two strength estimates printed in 1913 roughly hold up.** H. J. R. Murray's *A History of Chess* (p. 60) passes on two judgements:
+   - *al-Adli's elephant equals the counsellor.* **Consistent:** losing either one costs about the same (0.25 and 0.23 on a −1 to +1 scale; difference 0.02, interval −0.09 to 0.13).
+   - *al-Biruni's elephant is worth rather more than a horse.* **Close:** in our games it is worth about as much as a horse, not clearly more (0.50 against 0.57; difference −0.07, interval −0.17 to 0.03).
 
-**Reading:** if chaturanga used the alfil, its elephant was close to a spectator. That may explain why later games strengthened it: the Thai *khon* moves like the silver, and the modern bishop slides any distance.
+| Elephant | Early source | Move | Squares each can reach | Drop in result if one is missing | Worth in pawns (95% interval) |
+|---|---|---|---|---|---|
+| Alfil | the Persian and Arabic game; Murray thought it probably the oldest | jumps 2 diagonally | 8 | 0.20 | 1.2 (0.7–1.8) |
+| Dabbaba, in the corner | al-Adli on Indian chess, c. 840 | jumps 2 straight | 16 | 0.25 | 1.5 (1.0–2.1) |
+| Silver | al-Biruni, India, c. 1030 | 1 diagonally or 1 forward | 64 | 0.50 | 2.9 (2.2–4.0) |
+
+**What this cannot show:** which move people really used. Only texts and objects can. The games show what each rule would have meant on the board.
+
+## What changed from version 1
+
+Version 1 (10–15 December 2026) had problems that version 2 fixes. Its files are kept in `results/`.
+
+| Version 1 said | Now |
+|---|---|
+| The alfil is the weakest elephant | Not proven: the alfil and the dabbaba are too close to call |
+| The silver is worth 3.7 pawns | 2.9 (2.2–4.0). Version 1 had told its engine in advance that silvers were valuable |
+| The dabbaba stands on the c and f files | al-Adli puts the Indian elephant in the **corner**; both setups are now tested |
+| "Only the alfil fits the board" | Withdrawn as evidence. The alfil does miss all 16 marked squares, but Murray traces the marks to an older board game, not to the elephant |
+| The marked squares were our assumption | Confirmed: Murray (p. 41) lists the same 16 squares |
 
 ## Method
 
-- **Rules held constant across versions:**
-  - no pawn double step;
-  - pawns promote to mantri (ferz);
-  - a player wins by checkmate, or by capturing every enemy piece except the raja ("baring" the king), unless the opponent can bare back on the next move, which is a draw;
-  - stalemate, threefold repetition and the 50-move rule are draws.
-  - Ivory raja starts on e1, ebony raja on d8.
-- **Engine:** `engine/chaturanga.c`, written for this project.
-  - Search: alpha-beta with iterative deepening, transposition table, killer moves and quiescence search, 20,000 positions searched per move.
-  - Variety: the first 4 moves of each game are random.
-  - Correctness: the number of possible positions 4 moves deep matches Fairy-Stockfish's chaturanga for all three rules (68,122 / 26,570 / 43,266).
-- **Games:**
-  - 200 normal games per rule.
-  - 240 per rule with one piece removed: White's c1 elephant, Black's c8 elephant, White's d2 pawn or Black's d7 pawn, 60 games each.
-- Robustness run: the comparison was repeated at 80,000 positions per move with new seeds, 150 normal and 100 elephant-odds games per rule (750 games, `results/selfplay_80k.csv`). Every finding above holds (outcomes p = 0.20; elephant captures p = 4.8e-26).
-- **Elephant value:** the drop in the weaker side's expected result (win = 1, draw = 0, loss = −1), averaged over both colours. This is divided by the same drop for a missing pawn, averaged over the three rules. The pawn values are rough, because removing a pawn changes results only slightly.
+- **Protocol first.** The design was written down in [PROTOCOL_V2.md](PROTOCOL_V2.md) before any version 2 game was played. One block, testing the 1913 estimates, was added while the others ran and before any result was seen. It was not registered with an outside body.
+- **Engine.** `engine/chaturanga.c`: alpha-beta search, 20,000 positions per move, first 4 moves (plies) random. Move generation matches Fairy-Stockfish 4 plies deep for all 18 combinations of elephants and setups.
+- **Head to head.** One army has elephant X, the other elephant Y; colours balanced; 200 games for each of 3 pairs and 3 value settings.
+- **Missing pieces.** Both armies use the same elephant and one side starts without an elephant, counsellor, horse or pawn. The score is half the gap in White's mean result (win 1, draw 0, loss −1) between games where Black and where White lacks the piece.
+- **Common rules.** No pawn double step; pawns promote to mantri; a player wins by checkmate or by baring the enemy raja, unless the opponent can bare back at once; stalemate, threefold repetition and 50 moves without progress are draws; White's raja on e1, Black's on d8.
+- **al-Adli's own endings** (baring wins at once; a stalemated player wins) were tried in 200 games. Draws stayed at 35%.
 
 ## Limits
 
-- The engine is far weaker than a strong human, so these are results about engine play at a fixed search budget.
-- The positions of the ashtapada marks are an assumption; real boards vary.
-- Stalemate-as-draw and the starting position follow common modern reconstructions, not a surviving rulebook.
-- Self-play cannot prove historical rules; only texts can. This study measures what each rule does to the game.
+- The engine is far weaker than a strong human, and results are for one search budget.
+- The engine's values for the counsellor (180) and horse (300) are not neutral. The 1913 test therefore holds for this engine only.
+- Three moves are not the whole record. The 12th-century *Mānasollāsa*, for example, appears to describe yet another arrangement.
+- We read al-Adli and al-Biruni through Murray, not in Arabic.
 
 ## Run it yourself
 
 ```bash
-gcc -O2 -o engine/chat engine/chaturanga.c -lm
-./engine/chat perft 0 4                 # 0 = alfil, 1 = silver, 2 = dabbaba
-python3 scripts/run_selfplay.py         # regenerates results/selfplay_*.csv exactly (about 15 min on 2 cores)
-python3 scripts/analyze.py              # summary tables, tests, elephant value, ashtapada check
+gcc -O3 -march=native -o engine/chat engine/chaturanga.c -lm
+python3 scripts/run_study_v2.py --quick   # setup check, a few minutes
+python3 scripts/run_study_v2.py           # all 7,400 games, about 70 minutes on 2 cores
+python3 scripts/analyze_v2.py             # every number above
+python3 scripts/figure_v2.py              # the figure
 ```
 
-Needs Python 3 with pandas, numpy and scipy. `engine/chaturanga_engine.py` is a slower reference implementation in pure Python.
+Needs Python 3 with numpy, pandas, scipy and matplotlib. Version 1 still runs with `scripts/run_selfplay.py` and `scripts/analyze.py`.
 
-To publish the playable page, go to Settings → Pages in this repository and choose "Deploy from a branch", branch `main`, folder `/docs`.
+## Sources and related work
 
-## Related work
+- H. J. R. Murray, *A History of Chess* (Oxford, 1913), pp. 40–43 (marked squares) and 55–61 (elephant moves). [Full text](https://archive.org/details/AHistoryOfChess).
+- M. Mark, "The Beginnings of Chess", in I. Finkel (ed.), *Ancient Board Games in Perspective* (British Museum Press, 2007). Disagrees with Murray that the diagonal leap came first.
+- The [Digital Ludeme Project](https://ludii.games) uses AI self-play to evaluate reconstructions of ancient games ([Browne 2019](https://doi.org/10.1007/s13218-019-00600-6)). This project applies that idea to one question.
+- Measuring piece values from games with a missing piece is established practice among chess-variant programmers, notably H. G. Muller.
 
-- The **Digital Ludeme Project** (Maastricht University) uses AI self-play to evaluate reconstructions of ancient games with incompletely known rules ([Browne 2019](https://doi.org/10.1007/s13218-019-00600-6); [Ludii](https://ludii.games)). This project applies that idea to one open question.
-- Measuring piece values from engine games with material imbalance follows H. G. Muller's method for chess variants.
-- Background on chaturanga and the three elephant moves: [Wikipedia: Chaturanga](https://en.wikipedia.org/wiki/Chaturanga).
+Built by Vipul Yadav with help from Claude (Anthropic) for code, analysis and drafting.
 
 ## License
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chaturanga Lab</title>
-<meta name="claude:search" content="A playable reconstruction of chaturanga, the ancient Indian ancestor of chess, on an uncheckered ashtapada board with its traditional X marks. Switch between the three historical theories of how the elephant moved (alfil, silver, dabbaba) and play against a computer or a friend. Below the board, results from 1,320 engine self-play games compare the three rules. Board game, chess variant, history of chess.">
+<meta name="claude:search" content="A playable reconstruction of chaturanga, the ancient Indian ancestor of chess, on an uncheckered ashtapada board with its traditional X marks. Switch between four versions of the elephant (alfil, silver, dabbaba, and al-Adli's corner dabbaba) and play a computer or a friend. Below the board, results of 7,400 engine games compare how strong each elephant is. Board game, chess variant, history of chess.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@ button,select{font:inherit}
 <section class="band top">
  <div class="wrap">
   <h1>How did the first chess elephant move?</h1>
-  <p class="lede">Chaturanga, played in India about 1,500 years ago, is the ancestor of chess. Historians agree on every piece except the elephant (gaja). Pick one of the three theories and play it.</p>
+  <p class="lede">Chaturanga, played in India about 1,500 years ago, is the ancestor of chess. Early sources describe the elephant (gaja) in different ways. Pick one and play it.</p>
   <div class="game">
    <div class="boardbox"><div class="board" id="board" role="grid" aria-label="Chaturanga board"></div></div>
    <div class="side">
@@ -112,12 +112,13 @@ button,select{font:inherit}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 .lab h3{font-size:18px;margin:0 0 12px}
 .bars{display:grid;gap:14px}
-.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center}
-.bar .tr{height:26px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.bar .tr{position:relative;height:26px;background:var(--rule);border-radius:4px;overflow:hidden}
 .bar .fl{height:100%;background:#1c2a5e;border-radius:4px}
 :root[data-theme=dark] .bar .fl{background:#7d8fe0}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .fl{background:#7d8fe0}}
 .bar .fl.hi{background:var(--madder)}
+.bar .tr::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--bg)}
 .bar .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 .tw{overflow-x:auto}
@@ -125,28 +126,32 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:9px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 thead th{font-weight:600;color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}thead th{font-size:13px;white-space:normal}th,td{padding:9px 4px}td:first-child{white-space:normal}}
+.old{border-top:1px solid var(--rule);margin-top:28px;padding-top:20px;max-width:75ch}.old p{margin:0}.foot a{color:inherit}
 .foot{font-size:14px;color:var(--soft);border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;max-width:90ch}
 </style>
 <section class="band lab">
  <div class="wrap">
-  <h2>Only the alfil fits the board, and it makes the weakest elephant</h2>
-  <p class="intro">We had a computer play 1,320 games against itself: 200 normal games per rule, plus games with one elephant or one pawn removed to measure what the elephant is worth.</p>
+  <h2>The silver is the strongest elephant</h2>
+  <p class="intro">We made the elephants fight: 7,400 computer games in which each army got a different elephant, or started with a piece missing.</p>
   <div class="cols">
    <div>
-    <h3>Elephant's worth, in pawns</h3>
+    <h3>Head to head, both elephants valued equally</h3>
     <div class="bars" id="bars"></div>
-    <p class="note">From games with one elephant removed, compared with games with one pawn removed. Rough: 95% ranges for the effect are 0.05–0.31 (alfil), 0.35–0.57 (silver), 0.09–0.35 (dabbaba) on a −1 to +1 result scale.</p>
+    <p class="note">Score of the first army over 200 games, a draw counting half; 50% is even. All elephants started on the usual squares here. The silver still scored 73% and 68% when the computer was told it was the weaker piece. The dabbaba's small edge over the alfil shrank to 52%, so those two are too close to rank.</p>
    </div>
    <div>
-    <h3>What each rule does to the game</h3>
+    <h3>What each elephant is worth</h3>
     <div class="tw"><table>
-     <thead><tr><th></th><th>Alfil</th><th>Silver</th><th>Dabbaba</th></tr></thead>
+     <thead><tr><th></th><th>Alfil</th><th>Corner dabbaba</th><th>Silver</th></tr></thead>
      <tbody id="tbl"></tbody>
     </table></div>
-    <p class="note">Win/draw split does not differ by rule (chi-square p = 0.22). Elephant activity does (Kruskal–Wallis p &lt; 10⁻¹³).</p>
+    <p class="note">Worth is rough: 95% ranges are 0.7–1.8, 1.0–2.1 and 2.2–4.0 pawns.</p>
    </div>
   </div>
-  <p class="foot">Rules used: no pawn double step; pawns promote to mantri; win by checkmate or by baring the enemy raja (unless they bare yours straight back, which is a draw); stalemate, threefold repetition and 50 moves without a capture or pawn move are draws. Ivory raja starts on e1, ebony raja on d8. Marked squares assumed at the corners of each 4×4 quarter. The engine is far weaker than a strong human, so results describe computer play.</p>
+  <div class="old"><h3>Two estimates from 1913, tested</h3>
+   <p>H. J. R. Murray's <i>A History of Chess</i> passes on two judgements about elephants described by medieval scholars. One says al-Adli's elephant equals the counsellor: in our games, losing either costs about the same. The other says al-Biruni's is worth rather more than a horse: we find it about equal to a horse, not clearly more.</p></div>
+  <p class="foot">This shows what each rule does to the game, not which rule people used. The engine is far weaker than a strong human. Rules: no pawn double step; pawns promote to mantri; win by checkmate or by baring the enemy raja, unless they bare yours straight back, which is a draw; stalemate, threefold repetition and 50 moves without progress are draws. With the corner dabbaba, al-Adli's Indian endings apply: baring wins at once and a stalemated player wins. Marked squares follow Murray (1913, p. 41), who traced them to an older board game. <a href="https://github.com/vipuljy/chaturanga-lab">Code, data and method</a>.</p>
  </div>
 </section>
 
@@ -154,8 +159,8 @@ thead th{font-weight:600;color:var(--soft);font-size:14px}
 {
 const P=1,F=2,E=3,N=4,R=5,K=6,MATE=100000,INF=1e9;
 const NAME={1:['Padati','foot soldier: 1 step forward, captures 1 diagonally forward'],2:['Mantri','minister: 1 step diagonally (the diamond)'],3:['Gaja','elephant: moves by the rule you pick'],4:['Ashva','horse: moves like a knight'],5:['Ratha','chariot: moves like a rook'],6:['Raja','king: 1 step any way']};
-const RULES={alfil:{t:'Alfil',d:'Jumps exactly 2 squares diagonally',ds:[[2,2],[2,-2],[-2,2],[-2,-2]]},silver:{t:'Silver',d:'1 step diagonally or 1 straight forward',ds:[[0,1],[1,1],[-1,1],[1,-1],[-1,-1]]},dabbaba:{t:'Dabbaba',d:'Jumps exactly 2 squares in a straight line',ds:[[2,0],[-2,0],[0,2],[0,-2]]}};
-const LAB={alfil:{v:1.4,dec:53.0,ws:49.5,pl:218,sh:8.8,cp:2.02,mk:'0 of 16'},silver:{v:3.7,dec:59.0,ws:49.0,pl:214,sh:12.3,cp:3.88,mk:'16 of 16'},dabbaba:{v:1.8,dec:52.5,ws:55.3,pl:217,sh:11.8,cp:2.67,mk:'16 of 16'}};
+const RULES={alfil:{t:'Alfil',d:'Jumps exactly 2 squares diagonally. The Persian and Arabic game; Murray thought it the oldest.',ds:[[2,2],[2,-2],[-2,2],[-2,-2]]},silver:{t:'Silver',d:'1 step diagonally or 1 straight forward. Al-Biruni, India, about 1030.',ds:[[0,1],[1,1],[-1,1],[1,-1],[-1,-1]]},adli:{t:'Corner dabbaba',d:'Starts in the corner, jumps exactly 2 squares straight. Al-Adli on Indian chess, about 840.',ds:[[2,0],[-2,0],[0,2],[0,-2]]},dabbaba:{t:'Dabbaba',d:'The same straight jump from the usual elephant squares, a modern reconstruction.',ds:[[2,0],[-2,0],[0,2],[0,-2]]}};
+const LAB={alfil:{v:'1.2 pawns',n:8,sh:8.8,cp:'2.0',mk:'0 of 16'},adli:{v:'1.5 pawns',n:16,sh:13.1,cp:'2.5',mk:'16 of 16'},silver:{v:'2.9 pawns',n:64,sh:11.7,cp:'4.0',mk:'16 of 16'}},H2H=[['Silver v alfil',77],['Silver v dabbaba',66],['Dabbaba v alfil',56.5]];
 const MARK=new Set();for(const f of [0,3,4,7])for(const r of [0,3,4,7])MARK.add(r*8+f);
 const tbl=ds=>Array.from({length:64},(_,s)=>{const f=s&7,r=s>>3,o=[];for(const[a,b]of ds){const ff=f+a,rr=r+b;if(ff>=0&&ff<8&&rr>=0&&rr<8)o.push(rr*8+ff)}return o});
 const KG=tbl([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]),FZ=tbl([[1,1],[1,-1],[-1,1],[-1,-1]]),KN=tbl([[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]);
@@ -165,7 +170,7 @@ const CEN=Array.from({length:64},(_,s)=>Math.round(3*((3.5-Math.abs(3.5-(s&7)))+
 let rule='alfil',EW,EB,RW,RB,EV;
 function setRule(r){rule=r;const ds=RULES[r].ds;EW=tbl(ds);EB=tbl(ds.map(([a,b])=>[a,r==='silver'?-b:b]));RW=EB;RB=EW;EV=r==='silver'?250:r==='alfil'?130:140}
 let b,side,kp,hm,stack,keys;
-function reset(){b=new Array(64).fill(0);const w=[R,N,E,F,K,E,N,R],k=[R,N,E,K,F,E,N,R];for(let f=0;f<8;f++){b[f]=w[f];b[8+f]=P;b[48+f]=-P;b[56+f]=-k[f]}side=1;kp={1:4,'-1':59};hm=0;stack=[];keys=[key()]}
+function reset(){b=new Array(64).fill(0);const c=rule==='adli',w=c?[E,N,R,F,K,R,N,E]:[R,N,E,F,K,E,N,R],k=c?[E,N,R,K,F,R,N,E]:[R,N,E,K,F,E,N,R];for(let f=0;f<8;f++){b[f]=w[f];b[8+f]=P;b[48+f]=-P;b[56+f]=-k[f]}side=1;kp={1:4,'-1':59};hm=0;stack=[];keys=[key()]}
 const key=()=>b.join(',')+side;
 function make(f,t){const p=b[f],c=b[t];stack.push([f,t,p,c,hm]);let np=p;if(Math.abs(p)===P&&((p>0&&t>>3===7)||(p<0&&t>>3===0)))np=p>0?F:-F;b[t]=np;b[f]=0;if(Math.abs(p)===K)kp[p>0?1:-1]=t;hm=(c||Math.abs(p)===P)?0:hm+1;side=-side}
 function unmake(){const[f,t,p,c,h]=stack.pop();b[f]=p;b[t]=c;if(Math.abs(p)===K)kp[p>0?1:-1]=f;hm=h;side=-side}
@@ -197,7 +202,7 @@ function nm(d,a,bt,ply,first){if((++nodes&1023)===0&&performance.now()>stopT)sto
  const ms=gen(false);ord(ms,ply,first);const me=side;let n=0,best=-INF;
  for(const m of ms){make(m[0],m[1]);if(attacked(kp[me],-me)){unmake();continue}n++;const sc=-nm(d-1,-bt,-a,ply+1);unmake();if(stop)return 0;
   if(sc>best)best=sc;if(sc>a){a=sc;if(ply===0)rootBest=m}if(a>=bt){if(!b[m[1]])killers[ply]=m;break}}
- if(!n)return attacked(kp[me],-me)?-MATE+ply:0;return best}
+ if(!n)return attacked(kp[me],-me)?-MATE+ply:rule==='adli'?MATE-ply:0;return best}
 function think(ms){stopT=performance.now()+ms;stop=false;nodes=0;killers=[];let best=null;
  for(let d=1;d<=30;d++){rootBest=null;const sc=nm(d,-INF,INF,0,best);if(stop)break;best=rootBest;if(Math.abs(sc)>MATE-100)break}
  return best||legal()[0]}
@@ -207,10 +212,10 @@ const $=id=>document.getElementById(id);
 function counts(){let w=0,k=0;for(const p of b)if(p&&Math.abs(p)!==K)(p>0?w++:k++);return{1:w,'-1':k}}
 function judge(){const mover=-side,c=counts();
  if(!c[1]&&!c[-1])return{r:0,m:'Only the two rajas are left. Draw.'};
- if(!c[side]){if(c[mover]===1&&legal().some(m=>b[m[1]]))return{r:0,m:'Both sides can be bared. Draw.'};return{r:mover,m:`Bare king: ${nm2(side)} has only the raja left. ${nm2(mover)} wins.`}}
+ if(!c[side]){if(rule!=='adli'&&c[mover]===1&&legal().some(m=>b[m[1]]))return{r:0,m:'Both sides can be bared. Draw.'};return{r:mover,m:`Bare king: ${nm2(side)} has only the raja left. ${nm2(mover)} wins.`}}
  if(keys.filter(k=>k===keys[keys.length-1]).length>=3)return{r:0,m:'Same position three times. Draw.'};
  if(hm>=100)return{r:0,m:'50 moves without a capture or pawn move. Draw.'};
- if(!legal().length)return attacked(kp[side],-side)?{r:mover,m:`Checkmate. ${nm2(mover)} wins.`}:{r:0,m:'Stalemate. Draw.'};
+ if(!legal().length)return attacked(kp[side],-side)?{r:mover,m:`Checkmate. ${nm2(mover)} wins.`}:rule==='adli'?{r:side,m:`Stalemate. By al-Adli's Indian rule the blocked side wins: ${nm2(side)}.`}:{r:0,m:'Stalemate. Draw.'};
  return null}
 const nm2=s=>s===1?'Ivory':'Ebony';
 function play(f,t){const p=b[f],c=b[t];make(f,t);keys.push(key());game.hist.push([f,t]);mlog.push({p,f,t,c});over=judge()}
@@ -228,11 +233,11 @@ function draw(){
  let mv='';for(let i=0;i<mlog.length;i+=2){mv+=`<span class="n">${i/2+1}.</span><span>${fmt(mlog[i])}</span><span>${mlog[i+1]?fmt(mlog[i+1]):''}</span>`}
  $('moves').innerHTML=mv||'<span class="n" style="grid-column:1/-1">Moves will appear here.</span>';$('moves').scrollTop=1e5;
  $('reachbtn').setAttribute('aria-pressed',showReach);
- if(showReach){const hit=[...MARK].filter(s=>reach.has(s)).length;$('reachnote').textContent=`Green: squares the four elephants can ever reach under ${RULES[game.rule].t}: ${reach.size} of 64. Marked squares reached: ${hit} of 16.`}else $('reachnote').textContent='';
+ if(showReach){const hit=[...MARK].filter(s=>reach.has(s)).length;$('reachnote').textContent=`Green: squares the four elephants can ever reach under this rule: ${reach.size} of 64. Marked squares reached: ${hit} of 16.`}else $('reachnote').textContent='';
  $('mode').value=game.mode;$('level').value=game.level;$('level').disabled=game.mode!=='ai'}
 const fmt=m=>`<svg class="mvi" viewBox="0 0 40 40"><use href="#p${Math.abs(m.p)}"/></svg> ${sqn(m.f)}${m.c?'×':'–'}${sqn(m.t)}`;
 function mini(ds,k){let c='';for(const[a,bb]of ds)c+=`<circle cx="${20+a*7}" cy="${20-bb*7}" r="3.2" fill="currentColor"/>`;return `<svg class="mini" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="5" fill="none" stroke="currentColor" opacity=".35"/><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2"/>${c}</svg>`}
-function reachSet(){const set=new Set(),ds=RULES[game.rule].ds;for(const[st,sg]of [[2,1],[5,1],[58,-1],[61,-1]]){const T=tbl(ds.map(([a,c])=>[a,game.rule==='silver'?c*sg:c]));const todo=[st];set.add(st);while(todo.length){const s=todo.pop();for(const d of T[s])if(!set.has(d)){set.add(d);todo.push(d)}}}return set}
+function reachSet(){const set=new Set(),ds=RULES[game.rule].ds;for(const[st,sg]of game.rule==='adli'?[[0,1],[7,1],[56,-1],[63,-1]]:[[2,1],[5,1],[58,-1],[61,-1]]){const T=tbl(ds.map(([a,c])=>[a,game.rule==='silver'?c*sg:c]));const todo=[st];set.add(st);while(todo.length){const s=todo.pop();for(const d of T[s])if(!set.has(d)){set.add(d);todo.push(d)}}}return set}
 function aiTurn(){if(over||game.mode!=='ai'||side!==-1)return;busy=true;draw();setTimeout(()=>{const m=think(game.level);busy=false;if(m)play(m[0],m[1]);save();draw()},40)}
 function click(s){if(over||busy)return;if(game.mode==='ai'&&side!==1)return;const tg=targets.find(m=>m[1]===s);
  if(tg){play(tg[0],tg[1]);sel=null;targets=[];save();draw();aiTurn();return}
@@ -247,9 +252,9 @@ $('newg').addEventListener('click',()=>{if(!busy)newGame()});
 $('undo').addEventListener('click',()=>{if(busy||!game.hist.length)return;game.hist.pop();if(game.mode==='ai'&&game.hist.length%2===1)game.hist.pop();sel=null;targets=[];rebuild();draw()});
 $('reachbtn').addEventListener('click',()=>{showReach=!showReach;draw()});
 $('legend').innerHTML=[6,2,3,4,5,1].map(t=>`<div class="lg"><svg class="pc ${t%2?'w':'b'}" viewBox="0 0 40 40" aria-hidden="true"><use href="#p${t}"/></svg><span><b>${NAME[t][0]}</b>${NAME[t][1]}</span></div>`).join('');
-const mx=4;$('bars').innerHTML=Object.entries(LAB).map(([k,v])=>`<div class="bar"><span>${RULES[k].t}</span><span class="tr"><span class="fl${k==='silver'?' hi':''}" style="display:block;width:${v.v/mx*100}%"></span></span><span class="v">${v.v.toFixed(1)} pawns</span></div>`).join('');
-const rows=[['Games with a winner','dec','%'],["White's score",'ws','%'],['Average game length (single moves)','pl',''],['Share of moves by elephant','sh','%'],['Elephant captures per game','cp',''],['Marked squares elephants can reach','mk','']];
-$('tbl').innerHTML=rows.map(([l,k,u])=>`<tr><td>${l}</td>${['alfil','silver','dabbaba'].map(h=>`<td>${LAB[h][k]}${u}</td>`).join('')}</tr>`).join('');
+$('bars').innerHTML=H2H.map(([l,v],i)=>`<div class="bar"><span>${l}</span><span class="tr"><span class="fl${i<2?' hi':''}" style="display:block;width:${v}%"></span></span><span class="v">${v}%</span></div>`).join('');
+const rows=[['Worth of one elephant','v',''],['Squares one elephant can reach','n',''],['Share of moves by elephants','sh','%'],['Elephant captures per game','cp',''],['Marked squares reached','mk','']];
+$('tbl').innerHTML=rows.map(([l,k,u])=>`<tr><td>${l}</td>${['alfil','adli','silver'].map(h=>`<td>${LAB[h][k]}${u}</td>`).join('')}</tr>`).join('');
 function start(d){if(d&&d.hist){game=Object.assign(game,d)}rebuild();draw();aiTurn()}
 window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(game)));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

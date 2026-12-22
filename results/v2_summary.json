@@ -1,0 +1,429 @@
+{
+ "games": 7400,
+ "head_to_head": [
+  {
+   "x": "silver",
+   "y": "alfil",
+   "values": "neutral",
+   "n": 200,
+   "wins": 121,
+   "draws": 66,
+   "losses": 13,
+   "score": 0.77,
+   "lo": 0.7272658469231461,
+   "hi": 0.8127341530768539,
+   "p": 3.2087991564164067e-35,
+   "elo": 209.9051556619556,
+   "p_holm": 9.62639746924922e-35
+  },
+  {
+   "x": "silver",
+   "y": "alfil",
+   "values": "v1",
+   "n": 200,
+   "wins": 139,
+   "draws": 52,
+   "losses": 9,
+   "score": 0.825,
+   "lo": 0.7858554412157697,
+   "hi": 0.8641445587842302,
+   "p": 1.5341367153636877e-59,
+   "elo": 269.3663599454522,
+   "p_holm": NaN
+  },
+  {
+   "x": "silver",
+   "y": "alfil",
+   "values": "reversed",
+   "n": 200,
+   "wins": 112,
+   "draws": 68,
+   "losses": 20,
+   "score": 0.73,
+   "lo": 0.6834807890767198,
+   "hi": 0.7765192109232801,
+   "p": 3.3051581481472255e-22,
+   "elo": 172.78363838458742,
+   "p_holm": NaN
+  },
+  {
+   "x": "dabbaba",
+   "y": "alfil",
+   "values": "neutral",
+   "n": 200,
+   "wins": 69,
+   "draws": 88,
+   "losses": 43,
+   "score": 0.565,
+   "lo": 0.5138035981949028,
+   "hi": 0.616196401805097,
+   "p": 0.012829906422983975,
+   "elo": 45.423676345920434,
+   "p_holm": 0.012829906422983975
+  },
+  {
+   "x": "dabbaba",
+   "y": "alfil",
+   "values": "v1",
+   "n": 200,
+   "wins": 98,
+   "draws": 73,
+   "losses": 29,
+   "score": 0.6725,
+   "lo": 0.6225984693238865,
+   "hi": 0.7224015306761135,
+   "p": 1.2411122312291851e-11,
+   "elo": 124.99239373865747,
+   "p_holm": NaN
+  },
+  {
+   "x": "dabbaba",
+   "y": "alfil",
+   "values": "reversed",
+   "n": 200,
+   "wins": 57,
+   "draws": 93,
+   "losses": 50,
+   "score": 0.5175,
+   "lo": 0.4667450210378603,
+   "hi": 0.5682549789621396,
+   "p": 0.49917032184038956,
+   "elo": 12.165214579657567,
+   "p_holm": NaN
+  },
+  {
+   "x": "silver",
+   "y": "dabbaba",
+   "values": "neutral",
+   "n": 200,
+   "wins": 89,
+   "draws": 86,
+   "losses": 25,
+   "score": 0.66,
+   "lo": 0.6124952771456633,
+   "hi": 0.7075047228543367,
+   "p": 4.071586389277687e-11,
+   "elo": 115.22600739984543,
+   "p_holm": 8.143172778555374e-11
+  },
+  {
+   "x": "silver",
+   "y": "dabbaba",
+   "values": "v1",
+   "n": 200,
+   "wins": 113,
+   "draws": 68,
+   "losses": 19,
+   "score": 0.735,
+   "lo": 0.6889657304842441,
+   "hi": 0.7810342695157558,
+   "p": 1.4403141026458828e-23,
+   "elo": 177.21658605895482,
+   "p_holm": NaN
+  },
+  {
+   "x": "silver",
+   "y": "dabbaba",
+   "values": "reversed",
+   "n": 200,
+   "wins": 104,
+   "draws": 65,
+   "losses": 31,
+   "score": 0.6825,
+   "lo": 0.6313660882126806,
+   "hi": 0.7336339117873194,
+   "p": 2.6458313941448508e-12,
+   "elo": 132.94357043391963,
+   "p_holm": NaN
+  }
+ ],
+ "pawn_effect": {
+  "effect": 0.16999999999999998,
+  "lo": 0.1275,
+  "hi": 0.21416666666666667,
+  "n": 1200
+ },
+ "piece_values": [
+  {
+   "game": "alfil",
+   "piece": "elephant",
+   "n": 400,
+   "effect": 0.2,
+   "lo": 0.1275,
+   "hi": 0.27,
+   "pawns": 1.1764705882352944,
+   "pawns_lo": 0.7126306165099268,
+   "pawns_hi": 1.8076923076923075
+  },
+  {
+   "game": "silver",
+   "piece": "elephant",
+   "n": 400,
+   "effect": 0.49750000000000005,
+   "lo": 0.435,
+   "hi": 0.56,
+   "pawns": 2.926470588235295,
+   "pawns_lo": 2.240663900414938,
+   "pawns_hi": 3.9935095955000404
+  },
+  {
+   "game": "dabbaba_cf",
+   "piece": "elephant",
+   "n": 400,
+   "effect": 0.1925,
+   "lo": 0.11750000000000001,
+   "hi": 0.2675,
+   "pawns": 1.1323529411764708,
+   "pawns_lo": 0.6588163558106169,
+   "pawns_hi": 1.7658261513600864
+  },
+  {
+   "game": "dabbaba_corner",
+   "piece": "elephant",
+   "n": 400,
+   "effect": 0.2475,
+   "lo": 0.175,
+   "hi": 0.32,
+   "pawns": 1.4558823529411766,
+   "pawns_lo": 0.9583245798319328,
+   "pawns_hi": 2.1290673211781206
+  },
+  {
+   "game": "alfil",
+   "piece": "mantri",
+   "n": 300,
+   "effect": 0.33999999999999997,
+   "lo": 0.26,
+   "hi": 0.41666666666666663,
+   "pawns": 2.0,
+   "pawns_lo": 1.4084454291290818,
+   "pawns_hi": 2.8607636851370613
+  },
+  {
+   "game": "silver",
+   "piece": "mantri",
+   "n": 300,
+   "effect": 0.36,
+   "lo": 0.28,
+   "hi": 0.44,
+   "pawns": 2.1176470588235294,
+   "pawns_lo": 1.51304347826087,
+   "pawns_hi": 3.0
+  },
+  {
+   "game": "dabbaba_corner",
+   "piece": "mantri",
+   "n": 300,
+   "effect": 0.23,
+   "lo": 0.14666666666666667,
+   "hi": 0.31,
+   "pawns": 1.3529411764705883,
+   "pawns_lo": 0.8151407121587049,
+   "pawns_hi": 2.060624651422197
+  },
+  {
+   "game": "alfil",
+   "piece": "horse",
+   "n": 300,
+   "effect": 0.69,
+   "lo": 0.6266666666666667,
+   "hi": 0.75,
+   "pawns": 4.0588235294117645,
+   "pawns_lo": 3.183295454545455,
+   "pawns_hi": 5.4929671361502335
+  },
+  {
+   "game": "silver",
+   "piece": "horse",
+   "n": 300,
+   "effect": 0.5666666666666667,
+   "lo": 0.4933333333333333,
+   "hi": 0.64,
+   "pawns": 3.3333333333333335,
+   "pawns_lo": 2.5560050714615032,
+   "pawns_hi": 4.553855421686746
+  },
+  {
+   "game": "dabbaba_corner",
+   "piece": "horse",
+   "n": 300,
+   "effect": 0.6599999999999999,
+   "lo": 0.5933333333333333,
+   "hi": 0.7233333333333334,
+   "pawns": 3.8823529411764706,
+   "pawns_lo": 3.0038299718065495,
+   "pawns_hi": 5.264580244439991
+  }
+ ],
+ "differences": [
+  {
+   "comparison": "elephant: silver - alfil",
+   "difference": 0.29750000000000004,
+   "lo": 0.2025,
+   "hi": 0.39249999999999996
+  },
+  {
+   "comparison": "elephant: dabbaba_cf - alfil",
+   "difference": -0.007500000000000007,
+   "lo": -0.10999999999999999,
+   "hi": 0.0975
+  },
+  {
+   "comparison": "elephant: dabbaba_corner - alfil",
+   "difference": 0.04749999999999999,
+   "lo": -0.05249999999999999,
+   "hi": 0.15000000000000002
+  },
+  {
+   "comparison": "elephant: silver - dabbaba_corner",
+   "difference": 0.25000000000000006,
+   "lo": 0.15499999999999997,
+   "hi": 0.345
+  },
+  {
+   "comparison": "elephant: dabbaba_corner - dabbaba_cf",
+   "difference": 0.05499999999999999,
+   "lo": -0.054999999999999966,
+   "hi": 0.15999999999999998
+  },
+  {
+   "comparison": "alfil game: elephant - mantri",
+   "difference": -0.13999999999999996,
+   "lo": -0.24416666666666664,
+   "hi": -0.03416666666666665
+  },
+  {
+   "comparison": "alfil game: elephant - horse",
+   "difference": -0.48999999999999994,
+   "lo": -0.585,
+   "hi": -0.3974999999999999
+  },
+  {
+   "comparison": "silver game: elephant - mantri",
+   "difference": 0.13750000000000007,
+   "lo": 0.036666666666666625,
+   "hi": 0.23916666666666664
+  },
+  {
+   "comparison": "silver game: elephant - horse",
+   "difference": -0.0691666666666666,
+   "lo": -0.16583333333333328,
+   "hi": 0.02499999999999991
+  },
+  {
+   "comparison": "dabbaba_corner game: elephant - mantri",
+   "difference": 0.017499999999999988,
+   "lo": -0.0925,
+   "hi": 0.13
+  },
+  {
+   "comparison": "dabbaba_corner game: elephant - horse",
+   "difference": -0.4124999999999999,
+   "lo": -0.51,
+   "hi": -0.3158333333333333
+  }
+ ],
+ "baseline": [
+  {
+   "key": "al_adli_full",
+   "n": 200.0,
+   "white_win": 28.999999999999996,
+   "draw": 35.0,
+   "black_win": 36.0,
+   "plies": 214.7,
+   "ele_move_share": 12.661853749417793,
+   "ele_caps": 2.515,
+   "bare_king": 50.0,
+   "checkmate": 15.0,
+   "stalemate": 0.0
+  },
+  {
+   "key": "alfil",
+   "n": 200.0,
+   "white_win": 28.000000000000004,
+   "draw": 39.5,
+   "black_win": 32.5,
+   "plies": 216.975,
+   "ele_move_share": 8.752160387141375,
+   "ele_caps": 2.04,
+   "bare_king": 47.0,
+   "checkmate": 13.5,
+   "stalemate": 0.0
+  },
+  {
+   "key": "dabbaba_cf",
+   "n": 200.0,
+   "white_win": 26.0,
+   "draw": 44.5,
+   "black_win": 29.5,
+   "plies": 224.65,
+   "ele_move_share": 12.368128199421323,
+   "ele_caps": 2.775,
+   "bare_king": 44.5,
+   "checkmate": 11.0,
+   "stalemate": 0.0
+  },
+  {
+   "key": "dabbaba_corner",
+   "n": 200.0,
+   "white_win": 39.5,
+   "draw": 35.0,
+   "black_win": 25.5,
+   "plies": 209.05,
+   "ele_move_share": 13.10691222195647,
+   "ele_caps": 2.5,
+   "bare_king": 48.5,
+   "checkmate": 16.5,
+   "stalemate": 0.5
+  },
+  {
+   "key": "silver",
+   "n": 200.0,
+   "white_win": 30.0,
+   "draw": 46.0,
+   "black_win": 24.0,
+   "plies": 216.125,
+   "ele_move_share": 11.710815500289184,
+   "ele_caps": 4.05,
+   "bare_king": 40.5,
+   "checkmate": 13.5,
+   "stalemate": 0.0
+  }
+ ],
+ "tests": {
+  "outcome_chi2_p": 0.031974843028510384,
+  "length_kw_p": 0.12080660194510467,
+  "ele_caps_kw_p": 4.483276540921531e-30,
+  "adli_vs_corner_chi2_p": 0.03330086261675622
+ },
+ "reach": [
+  {
+   "game": "alfil",
+   "squares_per_elephant": 8,
+   "squares_any": 32,
+   "marked_reached": 0,
+   "enemy_elephants_can_meet": false
+  },
+  {
+   "game": "silver",
+   "squares_per_elephant": 64,
+   "squares_any": 64,
+   "marked_reached": 16,
+   "enemy_elephants_can_meet": true
+  },
+  {
+   "game": "dabbaba_cf",
+   "squares_per_elephant": 16,
+   "squares_any": 64,
+   "marked_reached": 16,
+   "enemy_elephants_can_meet": false
+  },
+  {
+   "game": "dabbaba_corner",
+   "squares_per_elephant": 16,
+   "squares_any": 64,
+   "marked_reached": 16,
+   "enemy_elephants_can_meet": false
+  }
+ ]
+}
