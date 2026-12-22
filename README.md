@@ -2,7 +2,7 @@
 
 **How strong was the first chess elephant?** Chaturanga, the Indian ancestor of chess, had an elephant (*gaja*) whose move early sources describe in different ways. This project plays the three best-known versions against each other: 7,400 new engine games, plus 2,070 from version 1. You can also play every version in your browser.
 
-▶ **Play it:** `docs/index.html`
+▶ **[Play it in your browser](https://vipuljy.github.io/chaturanga-lab/)**
 
 ![Strength of the three elephants](docs/figure1.png)
 
