@@ -65,7 +65,7 @@ Needs Python 3 with numpy, pandas, scipy and matplotlib. Version 1 still runs wi
 ## Sources and related work
 
 - H. J. R. Murray, *A History of Chess* (Oxford, 1913), pp. 40–43 (marked squares) and 55–61 (elephant moves). [Full text](https://archive.org/details/AHistoryOfChess).
-- M. Mark, "The Beginnings of Chess", in I. Finkel (ed.), *Ancient Board Games in Perspective* (British Museum Press, 2007). Disagrees with Murray that the diagonal leap came first.
+- M. Mark, "The Beginnings of Chess", in I. Finkel (ed.), *Ancient Board Games in Perspective* (British Museum Press, 2007). Argues (p. 142) that Murray only assumed the diagonal leap came first, and that the question is open.
 - The [Digital Ludeme Project](https://ludii.games) uses AI self-play to evaluate reconstructions of ancient games ([Browne 2019](https://doi.org/10.1007/s13218-019-00600-6)). This project applies that idea to one question.
 - Measuring piece values from games with a missing piece is established practice among chess-variant programmers, notably H. G. Muller.
 
