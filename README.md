@@ -69,6 +69,10 @@ Needs Python 3 with numpy, pandas, scipy and matplotlib. Version 1 still runs wi
 - The [Digital Ludeme Project](https://ludii.games) uses AI self-play to evaluate reconstructions of ancient games ([Browne 2019](https://doi.org/10.1007/s13218-019-00600-6)). This project applies that idea to one question.
 - Measuring piece values from games with a missing piece is established practice among chess-variant programmers, notably H. G. Muller.
 
+## Thanks
+
+Jean-Louis Cazaux, co-author of *A World of Chess*, pointed out a mistake in how this page described one of its sources. Any mistakes that remain are mine.
+
 Built by Vipul Yadav with help from Claude (Anthropic) for code, analysis and drafting.
 
 ## License
